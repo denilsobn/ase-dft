@@ -1,0 +1,4 @@
+-> Calcular raman teórico
+-> Calcular IR teórico
+-> Calcular teoria de bandas
+-> Calcular HUMO ou LUMO

@@ -1,0 +1,626 @@
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.7.0
+
+User:   devden@devden-Vivobook-Go-E1504FA-E1504FA
+Date:   Fri Oct 23 16:24:20 2026
+Arch:   x86_64
+Pid:    19006
+CWD:    /home/devden/Documentos/facul/dft
+units:  Angstrom and eV
+cores:  1
+OpenMP: False
+
+Versions:
+  Python: 3.12.3
+  ASE:    3.29.0
+  Numpy:  2.5.3
+  Scipy:  1.18.1
+  Libxc:  5.2.3
+
+Paths:
+  gpaw:  /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw
+  _gpaw: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/
+        _gpaw.cpython-312-x86_64-linux-gnu.so
+  ase:   /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/ase
+  numpy: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/numpy
+  scipy: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/scipy
+
+Git-hashes:
+
+OMP_NUM_THREADS: 
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    serial
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=LCAO(),
+  basis={'default': 'dzp'},
+  convergence={'energy': 0.0001, 'density': 0.001},
+  kpts=MonkhorstPack(size=array([1, 1, 1])),
+  maxiter=30,
+  occupations=Occupations(name='fermi-dirac', width=0.1, fixmagmom=False),
+  xc=XC(name='PBE')
+                                              
+                                              
+                                              
+                                              
+                                O             
+                          O        Li         
+                          O                   
+                    O                O        
+              O   MoMo    Mo  O               
+                        OO      Li            
+                   O                          
+                  O Li     Li     O           
+            O     Mo        O                 
+           Mo   O     O     O    Mo           
+                O         Mo    O             
+          O      Li     LiO                   
+                         O                    
+            Li     OO                         
+              O   Mo    MoMo  O               
+       O                O                     
+                  O                           
+         Li       O                           
+            O                                 
+                                              
+                                              
+                                              
+                                              
+
+Atoms  # Å, Bohr magnetons
+|    | symbol |        x |         y |         z |    initial magnetic moments |
+|----|--------|----------|-----------|-----------|-----------------------------|
+|  0 |     Mo | 4.912926 |  4.266268 | 10.025412 | ( 0.0000,  0.0000,  0.0000) |
+|  1 |     Mo | 5.329929 |  7.874919 |  0.269733 | ( 0.0000,  0.0000,  0.0000) |
+|  2 |     Mo | 3.404228 |  6.845434 |  8.764257 | ( 0.0000,  0.0000,  0.0000) |
+|  3 |     Mo | 6.838627 |  5.295752 |  1.530888 | ( 0.0000,  0.0000,  0.0000) |
+|  4 |     Mo | 4.227429 |  3.236656 |  2.100210 | ( 0.0000,  0.0000,  0.0000) |
+|  5 |     Mo | 6.015426 |  8.904530 |  8.194935 | ( 0.0000,  0.0000,  0.0000) |
+|  6 |     Mo | 3.729040 |  4.707954 |  6.272832 | ( 0.0000,  0.0000,  0.0000) |
+|  7 |     Mo | 6.513815 |  7.433232 |  4.022313 | ( 0.0000,  0.0000,  0.0000) |
+|  8 |     Mo | 8.916186 |  9.454444 |  3.442696 | ( 0.0000,  0.0000,  0.0000) |
+|  9 |     Mo | 1.326669 |  2.686742 |  6.852448 | ( 0.0000,  0.0000,  0.0000) |
+| 10 |     Li | 8.237227 | 10.522803 |  6.540506 | ( 0.0000,  0.0000,  0.0000) |
+| 11 |     Li | 2.005628 |  1.618384 |  3.754639 | ( 0.0000,  0.0000,  0.0000) |
+| 12 |     Li | 3.779951 |  8.193197 |  5.831170 | ( 0.0000,  0.0000,  0.0000) |
+| 13 |     Li | 6.462904 |  3.947989 |  4.463975 | ( 0.0000,  0.0000,  0.0000) |
+| 14 |     Li | 7.009173 |  5.852044 |  7.215867 | ( 0.0000,  0.0000,  0.0000) |
+| 15 |     Li | 3.233682 |  6.289143 |  3.079278 | ( 0.0000,  0.0000,  0.0000) |
+| 16 |     Li | 0.960804 |  2.101455 |  0.818464 | ( 0.0000,  0.0000,  0.0000) |
+| 17 |     Li | 9.282051 | 10.039732 |  9.476681 | ( 0.0000,  0.0000,  0.0000) |
+| 18 |      O | 7.916106 | 11.415281 |  9.923490 | ( 0.0000,  0.0000,  0.0000) |
+| 19 |      O | 2.326750 |  0.725905 |  0.371655 | ( 0.0000,  0.0000,  0.0000) |
+| 20 |      O | 5.081265 |  2.672936 |  3.614625 | ( 0.0000,  0.0000,  0.0000) |
+| 21 |      O | 5.161591 |  9.468251 |  6.680520 | ( 0.0000,  0.0000,  0.0000) |
+| 22 |      O | 4.770094 |  1.246803 |  1.622515 | ( 0.0000,  0.0000,  0.0000) |
+| 23 |      O | 5.472761 | 10.894383 |  8.672630 | ( 0.0000,  0.0000,  0.0000) |
+| 24 |      O | 6.550781 |  4.504108 |  9.644492 | ( 0.0000,  0.0000,  0.0000) |
+| 25 |      O | 3.692074 |  7.637078 |  0.650653 | ( 0.0000,  0.0000,  0.0000) |
+| 26 |      O | 3.704133 |  8.576943 |  8.891917 | ( 0.0000,  0.0000,  0.0000) |
+| 27 |      O | 6.538722 |  3.564243 |  1.403228 | ( 0.0000,  0.0000,  0.0000) |
+| 28 |      O | 1.800885 |  6.611861 |  9.279014 | ( 0.0000,  0.0000,  0.0000) |
+| 29 |      O | 8.441970 |  5.529326 |  1.016131 | ( 0.0000,  0.0000,  0.0000) |
+| 30 |      O | 4.131731 |  3.021502 |  0.114276 | ( 0.0000,  0.0000,  0.0000) |
+| 31 |      O | 6.111124 |  9.119684 | 10.180869 | ( 0.0000,  0.0000,  0.0000) |
+| 32 |      O | 3.048667 |  5.058643 |  4.738855 | ( 0.0000,  0.0000,  0.0000) |
+| 33 |      O | 7.194188 |  7.082543 |  5.556290 | ( 0.0000,  0.0000,  0.0000) |
+| 34 |      O | 0.420414 |  0.927177 |  2.767335 | ( 0.0000,  0.0000,  0.0000) |
+| 35 |      O | 9.822441 | 11.214009 |  7.527810 | ( 0.0000,  0.0000,  0.0000) |
+| 36 |      O | 2.562143 |  2.971005 |  2.421418 | ( 0.0000,  0.0000,  0.0000) |
+| 37 |      O | 7.680713 |  9.170181 |  7.873727 | ( 0.0000,  0.0000,  0.0000) |
+| 38 |      O | 4.442703 |  4.975976 |  2.132125 | ( 0.0000,  0.0000,  0.0000) |
+| 39 |      O | 5.800153 |  7.165210 |  8.163020 | ( 0.0000,  0.0000,  0.0000) |
+| 40 |      O | 9.186171 |  9.472916 |  5.172281 | ( 0.0000,  0.0000,  0.0000) |
+| 41 |      O | 1.056684 |  2.668270 |  5.122864 | ( 0.0000,  0.0000,  0.0000) |
+| 42 |      O | 4.045702 |  4.874171 |  8.454373 | ( 0.0000,  0.0000,  0.0000) |
+| 43 |      O | 6.197153 |  7.267015 |  1.840772 | ( 0.0000,  0.0000,  0.0000) |
+| 44 |      O | 3.493208 |  2.909738 |  6.449908 | ( 0.0000,  0.0000,  0.0000) |
+| 45 |      O | 6.749647 |  9.231448 |  3.845237 | ( 0.0000,  0.0000,  0.0000) |
+| 46 |      O | 3.314499 |  6.627068 |  6.919367 | ( 0.0000,  0.0000,  0.0000) |
+| 47 |      O | 6.928356 |  5.514118 |  3.375778 | ( 0.0000,  0.0000,  0.0000) |
+| 48 |      O | 8.666449 |  7.708692 |  3.144137 | ( 0.0000,  0.0000,  0.0000) |
+| 49 |      O | 1.576406 |  4.432494 |  7.151008 | ( 0.0000,  0.0000,  0.0000) |
+| 50 |      O | 5.447948 |  4.798646 |  6.018542 | ( 0.0000,  0.0000,  0.0000) |
+| 51 |      O | 4.794907 |  7.342540 |  4.276603 | ( 0.0000,  0.0000,  0.0000) |
+
+
+Unit cell  # Å
+| periodic |        x |        y |         z |   lengths |    angles |
+|----------|----------|----------|-----------|-----------|-----------|
+|      yes | 6.777500 | 0.000000 |  0.000000 |  6.777500 | 73.160000 |
+|      yes | 3.273064 | 8.876800 |  0.000000 |  9.461000 | 88.980000 |
+|      yes | 0.192291 | 3.264387 | 10.295145 | 10.802000 | 69.760000 |
+
+
+Number of symmetries: 2
+Symmetry operations  # r_c * U_cc + t_c -> r_c
+|   | kind |            matrix            |
+|---|------|------------------------------|
+| 0 |  E   |  1, 0, 0,  0, 1, 0,  0, 0, 1 |
+| 1 |  i   | -1, 0, 0,  0,-1, 0,  0, 0,-1 |
+
+BZ-sampling:
+  Number of BZ points: 1
+  Number of IBZ points: 1
+
+  Monkhorst-Pack size: [1, 1, 1]
+  Monkhorst-Pack shift: [0, 0, 0]
+
+K-points  # in reciprocal-cell coordinates
+|   |                                coordinates |     weight |
+|---|--------------------------------------------|------------|
+| 0 | (  0.00000000,   0.00000000,   0.00000000) | 1.00000000 |
+
+basis functions: 772
+Spin-components: 1 (collinear spins)
+Bands:           216
+Projectors:      254
+Spin-degeneracy: 2
+Datatype:        <class 'float'>
+
+Memory:
+  Storage: CPU
+  Wave functions: 1_334_016 bytes (1_334_016 per core)
+
+Parallelization:
+  kpt:    1
+  domain: 1
+  band:   1
+
+Density:
+  Valence electrons: 352.0
+  Components: 1
+  Grid points: [32 44 52]
+  Charge: 0.0  # |e|
+
+Potential:
+  Grid points: [32 44 52]
+
+species:
+  Mo:
+    name:    Molybdenum
+    id:      296a29d4664fe6c6f68623909fe0870f
+    Z:       42.0
+    valence: 14
+    core:    28
+    charge:  0.0  # [|e|]
+    file:    /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/Mo.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.38  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 2.16  # [Å]
+      core: 1.42  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   4s |  2.000 |     -64.307 |    1.238 |
+    |   5s |  1.000 |      -4.084 |    1.238 |
+    |   4p |  6.000 |     -38.491 |    1.296 |
+    |   5p |  0.000 |      -1.044 |    1.296 |
+    |   4d |  5.000 |      -3.754 |    1.296 |
+    |    d |        |      23.458 |    1.296 |
+  
+    LCAO basis set for Mo:
+      Name: dzp
+      File: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/Mo.dzp.basis.gz
+      Number of radial functions: 11
+      Number of spherical harmonics: 29
+        l=0, rc=3.5469 Bohr: 4s-sz confined orbital
+        l=0, rc=10.0469 Bohr: 5s-sz confined orbital
+        l=1, rc=4.0781 Bohr: 4p-sz confined orbital
+        l=1, rc=14.0938 Bohr: 5p-sz confined orbital
+        l=2, rc=7.2031 Bohr: 4d-sz confined orbital
+        l=0, rc=2.1250 Bohr: 4s-dz split-valence wave
+        l=0, rc=6.1250 Bohr: 5s-dz split-valence wave
+        l=1, rc=2.5469 Bohr: 4p-dz split-valence wave
+        l=1, rc=8.7656 Bohr: 5p-dz split-valence wave
+        l=2, rc=4.2344 Bohr: 4d-dz split-valence wave
+        l=1, rc=10.0469 Bohr: p-type Gaussian polarization
+      Number of RI-basis functions 0
+
+  Li:
+    name:    Lithium
+    id:      830b4218f175192f93f959cfc0aad614
+    Z:       3.0
+    valence: 1
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/Li.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.33  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.91  # [Å]
+      core: 2.55  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  1.000 |      -2.874 |    1.058 |
+    |   2p |  0.000 |      -1.090 |    1.058 |
+    |    s |        |      24.337 |    1.058 |
+  
+    LCAO basis set for Li:
+      Name: dzp
+      File: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/Li.dzp.basis.gz
+      Number of radial functions: 3
+      Number of spherical harmonics: 5
+        l=0, rc=10.8906 Bohr: 2s-sz confined orbital
+        l=0, rc=6.6719 Bohr: 2s-dz split-valence wave
+        l=1, rc=10.8906 Bohr: p-type Gaussian polarization
+      Number of RI-basis functions 0
+
+  O:
+    name:    Oxygen
+    id:      32ecd46bf208036f09c70b0ec9a88b78
+    Z:       8.0
+    valence: 6
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/O.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.21  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.17  # [Å]
+      core: 0.83  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  2.000 |     -23.961 |    0.688 |
+    |   2p |  4.000 |      -9.029 |    0.598 |
+    |    s |        |       3.251 |    0.688 |
+    |    p |        |      18.182 |    0.598 |
+    |    d |        |       0.000 |    0.619 |
+  
+    LCAO basis set for O:
+      Name: dzp
+      File: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/O.dzp.basis.gz
+      Number of radial functions: 5
+      Number of spherical harmonics: 13
+        l=0, rc=4.3438 Bohr: 2s-sz confined orbital
+        l=1, rc=5.3906 Bohr: 2p-sz confined orbital
+        l=0, rc=2.2969 Bohr: 2s-dz split-valence wave
+        l=1, rc=2.8906 Bohr: 2p-dz split-valence wave
+        l=2, rc=5.3906 Bohr: d-type Gaussian polarization
+      Number of RI-basis functions 0
+
+Reference energy: -1172352.007116  # eV
+
+eigensolver:
+  <gpaw.new.lcao.eigensolver.LCAOEigensolver object at 0x791856313e30>
+density mixing:
+  MSR1-Mixer
+  Pratt-step length: 0.05
+  Maximum mixing coefficient: 0.75
+  Old densities: 10
+  SVD Regularization: 0.005
+  Good broyden scale: 1.0
+  Trust region scale: 1.0
+  Backstep threshold: 4.0
+  History deletion threshold: 6.0
+  Fourier metric: weight=20.0, sigma=0.015
+  
+occupation numbers:
+  Fermi-Dirac:
+    width: 0.1000  # eV
+  
+
+FastPoissonSolver using
+    Stencil: 12*3+1=37 point O(h^6) finite-difference Laplacian
+    FFT axes: [np.int64(0), np.int64(1), np.int64(2)]
+    FST axes: []
+
+xc functional:
+  name: PBE with 2 nearest neighbor stencil
+interpolation: tri-quintic # 5. degree polynomial
+
+                                              
+                                              
+                                              
+                                              
+                                O             
+                          O        Li         
+                          O                   
+                    O                O        
+              O   MoMo    Mo  O               
+                        OO      Li            
+                   O                          
+                  O Li     Li     O           
+            O     Mo        O                 
+           Mo   O     O     O    Mo           
+                O         Mo    O             
+          O      Li     LiO                   
+                         O                    
+            Li     OO                         
+              O   Mo    MoMo  O               
+       O                O                     
+                  O                           
+         Li       O                           
+            O                                 
+                                              
+                                              
+                                              
+                                              
+
+Atoms  # Å, Bohr magnetons
+|    | symbol |        x |         y |         z |    initial magnetic moments |
+|----|--------|----------|-----------|-----------|-----------------------------|
+|  0 |     Mo | 4.912926 |  4.266268 | 10.025412 | ( 0.0000,  0.0000,  0.0000) |
+|  1 |     Mo | 5.329929 |  7.874919 |  0.269733 | ( 0.0000,  0.0000,  0.0000) |
+|  2 |     Mo | 3.404228 |  6.845434 |  8.764257 | ( 0.0000,  0.0000,  0.0000) |
+|  3 |     Mo | 6.838627 |  5.295752 |  1.530888 | ( 0.0000,  0.0000,  0.0000) |
+|  4 |     Mo | 4.227429 |  3.236656 |  2.100210 | ( 0.0000,  0.0000,  0.0000) |
+|  5 |     Mo | 6.015426 |  8.904530 |  8.194935 | ( 0.0000,  0.0000,  0.0000) |
+|  6 |     Mo | 3.729040 |  4.707954 |  6.272832 | ( 0.0000,  0.0000,  0.0000) |
+|  7 |     Mo | 6.513815 |  7.433232 |  4.022313 | ( 0.0000,  0.0000,  0.0000) |
+|  8 |     Mo | 8.916186 |  9.454444 |  3.442696 | ( 0.0000,  0.0000,  0.0000) |
+|  9 |     Mo | 1.326669 |  2.686742 |  6.852448 | ( 0.0000,  0.0000,  0.0000) |
+| 10 |     Li | 8.237227 | 10.522803 |  6.540506 | ( 0.0000,  0.0000,  0.0000) |
+| 11 |     Li | 2.005628 |  1.618384 |  3.754639 | ( 0.0000,  0.0000,  0.0000) |
+| 12 |     Li | 3.779951 |  8.193197 |  5.831170 | ( 0.0000,  0.0000,  0.0000) |
+| 13 |     Li | 6.462904 |  3.947989 |  4.463975 | ( 0.0000,  0.0000,  0.0000) |
+| 14 |     Li | 7.009173 |  5.852044 |  7.215867 | ( 0.0000,  0.0000,  0.0000) |
+| 15 |     Li | 3.233682 |  6.289143 |  3.079278 | ( 0.0000,  0.0000,  0.0000) |
+| 16 |     Li | 0.960804 |  2.101455 |  0.818464 | ( 0.0000,  0.0000,  0.0000) |
+| 17 |     Li | 9.282051 | 10.039732 |  9.476681 | ( 0.0000,  0.0000,  0.0000) |
+| 18 |      O | 7.916106 | 11.415281 |  9.923490 | ( 0.0000,  0.0000,  0.0000) |
+| 19 |      O | 2.326750 |  0.725905 |  0.371655 | ( 0.0000,  0.0000,  0.0000) |
+| 20 |      O | 5.081265 |  2.672936 |  3.614625 | ( 0.0000,  0.0000,  0.0000) |
+| 21 |      O | 5.161591 |  9.468251 |  6.680520 | ( 0.0000,  0.0000,  0.0000) |
+| 22 |      O | 4.770094 |  1.246803 |  1.622515 | ( 0.0000,  0.0000,  0.0000) |
+| 23 |      O | 5.472761 | 10.894383 |  8.672630 | ( 0.0000,  0.0000,  0.0000) |
+| 24 |      O | 6.550781 |  4.504108 |  9.644492 | ( 0.0000,  0.0000,  0.0000) |
+| 25 |      O | 3.692074 |  7.637078 |  0.650653 | ( 0.0000,  0.0000,  0.0000) |
+| 26 |      O | 3.704133 |  8.576943 |  8.891917 | ( 0.0000,  0.0000,  0.0000) |
+| 27 |      O | 6.538722 |  3.564243 |  1.403228 | ( 0.0000,  0.0000,  0.0000) |
+| 28 |      O | 1.800885 |  6.611861 |  9.279014 | ( 0.0000,  0.0000,  0.0000) |
+| 29 |      O | 8.441970 |  5.529326 |  1.016131 | ( 0.0000,  0.0000,  0.0000) |
+| 30 |      O | 4.131731 |  3.021502 |  0.114276 | ( 0.0000,  0.0000,  0.0000) |
+| 31 |      O | 6.111124 |  9.119684 | 10.180869 | ( 0.0000,  0.0000,  0.0000) |
+| 32 |      O | 3.048667 |  5.058643 |  4.738855 | ( 0.0000,  0.0000,  0.0000) |
+| 33 |      O | 7.194188 |  7.082543 |  5.556290 | ( 0.0000,  0.0000,  0.0000) |
+| 34 |      O | 0.420414 |  0.927177 |  2.767335 | ( 0.0000,  0.0000,  0.0000) |
+| 35 |      O | 9.822441 | 11.214009 |  7.527810 | ( 0.0000,  0.0000,  0.0000) |
+| 36 |      O | 2.562143 |  2.971005 |  2.421418 | ( 0.0000,  0.0000,  0.0000) |
+| 37 |      O | 7.680713 |  9.170181 |  7.873727 | ( 0.0000,  0.0000,  0.0000) |
+| 38 |      O | 4.442703 |  4.975976 |  2.132125 | ( 0.0000,  0.0000,  0.0000) |
+| 39 |      O | 5.800153 |  7.165210 |  8.163020 | ( 0.0000,  0.0000,  0.0000) |
+| 40 |      O | 9.186171 |  9.472916 |  5.172281 | ( 0.0000,  0.0000,  0.0000) |
+| 41 |      O | 1.056684 |  2.668270 |  5.122864 | ( 0.0000,  0.0000,  0.0000) |
+| 42 |      O | 4.045702 |  4.874171 |  8.454373 | ( 0.0000,  0.0000,  0.0000) |
+| 43 |      O | 6.197153 |  7.267015 |  1.840772 | ( 0.0000,  0.0000,  0.0000) |
+| 44 |      O | 3.493208 |  2.909738 |  6.449908 | ( 0.0000,  0.0000,  0.0000) |
+| 45 |      O | 6.749647 |  9.231448 |  3.845237 | ( 0.0000,  0.0000,  0.0000) |
+| 46 |      O | 3.314499 |  6.627068 |  6.919367 | ( 0.0000,  0.0000,  0.0000) |
+| 47 |      O | 6.928356 |  5.514118 |  3.375778 | ( 0.0000,  0.0000,  0.0000) |
+| 48 |      O | 8.666449 |  7.708692 |  3.144137 | ( 0.0000,  0.0000,  0.0000) |
+| 49 |      O | 1.576406 |  4.432494 |  7.151008 | ( 0.0000,  0.0000,  0.0000) |
+| 50 |      O | 5.447948 |  4.798646 |  6.018542 | ( 0.0000,  0.0000,  0.0000) |
+| 51 |      O | 4.794907 |  7.342540 |  4.276603 | ( 0.0000,  0.0000,  0.0000) |
+
+
+Unit cell  # Å
+| periodic |        x |        y |         z |   lengths |    angles |
+|----------|----------|----------|-----------|-----------|-----------|
+|      yes | 6.777500 | 0.000000 |  0.000000 |  6.777500 | 73.160000 |
+|      yes | 3.273064 | 8.876800 |  0.000000 |  9.461000 | 88.980000 |
+|      yes | 0.192291 | 3.264387 | 10.295145 | 10.802000 | 69.760000 |
+
+
+Number of symmetries: 2
+Symmetry operations  # r_c * U_cc + t_c -> r_c
+|   | kind |            matrix            |
+|---|------|------------------------------|
+| 0 |  E   |  1, 0, 0,  0, 1, 0,  0, 0, 1 |
+| 1 |  i   | -1, 0, 0,  0,-1, 0,  0, 0,-1 |
+
+BZ-sampling:
+  Number of BZ points: 1
+  Number of IBZ points: 1
+
+  Monkhorst-Pack size: [1, 1, 1]
+  Monkhorst-Pack shift: [0, 0, 0]
+
+K-points  # in reciprocal-cell coordinates
+|   |                                coordinates |     weight |
+|---|--------------------------------------------|------------|
+| 0 | (  0.00000000,   0.00000000,   0.00000000) | 1.00000000 |
+
+basis functions: 772
+Spin-components: 1 (collinear spins)
+Bands:           216
+Projectors:      254
+Spin-degeneracy: 2
+Datatype:        <class 'float'>
+
+Memory:
+  Storage: CPU
+  Wave functions: 1_334_016 bytes (1_334_016 per core)
+
+Parallelization:
+  kpt:    1
+  domain: 1
+  band:   1
+
+Density:
+  Valence electrons: 352.0
+  Components: 1
+  Grid points: [32 44 52]
+  Charge: 0.0  # |e|
+
+Potential:
+  Grid points: [32 44 52]
+
+species:
+  Mo:
+    name:    Molybdenum
+    id:      296a29d4664fe6c6f68623909fe0870f
+    Z:       42.0
+    valence: 14
+    core:    28
+    charge:  0.0  # [|e|]
+    file:    /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/Mo.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.38  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 2.16  # [Å]
+      core: 1.42  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   4s |  2.000 |     -64.307 |    1.238 |
+    |   5s |  1.000 |      -4.084 |    1.238 |
+    |   4p |  6.000 |     -38.491 |    1.296 |
+    |   5p |  0.000 |      -1.044 |    1.296 |
+    |   4d |  5.000 |      -3.754 |    1.296 |
+    |    d |        |      23.458 |    1.296 |
+  
+    LCAO basis set for Mo:
+      Name: dzp
+      File: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/Mo.dzp.basis.gz
+      Number of radial functions: 11
+      Number of spherical harmonics: 29
+        l=0, rc=3.5469 Bohr: 4s-sz confined orbital
+        l=0, rc=10.0469 Bohr: 5s-sz confined orbital
+        l=1, rc=4.0781 Bohr: 4p-sz confined orbital
+        l=1, rc=14.0938 Bohr: 5p-sz confined orbital
+        l=2, rc=7.2031 Bohr: 4d-sz confined orbital
+        l=0, rc=2.1250 Bohr: 4s-dz split-valence wave
+        l=0, rc=6.1250 Bohr: 5s-dz split-valence wave
+        l=1, rc=2.5469 Bohr: 4p-dz split-valence wave
+        l=1, rc=8.7656 Bohr: 5p-dz split-valence wave
+        l=2, rc=4.2344 Bohr: 4d-dz split-valence wave
+        l=1, rc=10.0469 Bohr: p-type Gaussian polarization
+      Number of RI-basis functions 0
+
+  Li:
+    name:    Lithium
+    id:      830b4218f175192f93f959cfc0aad614
+    Z:       3.0
+    valence: 1
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/Li.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.33  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.91  # [Å]
+      core: 2.55  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  1.000 |      -2.874 |    1.058 |
+    |   2p |  0.000 |      -1.090 |    1.058 |
+    |    s |        |      24.337 |    1.058 |
+  
+    LCAO basis set for Li:
+      Name: dzp
+      File: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/Li.dzp.basis.gz
+      Number of radial functions: 3
+      Number of spherical harmonics: 5
+        l=0, rc=10.8906 Bohr: 2s-sz confined orbital
+        l=0, rc=6.6719 Bohr: 2s-dz split-valence wave
+        l=1, rc=10.8906 Bohr: p-type Gaussian polarization
+      Number of RI-basis functions 0
+
+  O:
+    name:    Oxygen
+    id:      32ecd46bf208036f09c70b0ec9a88b78
+    Z:       8.0
+    valence: 6
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/O.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.21  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.17  # [Å]
+      core: 0.83  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  2.000 |     -23.961 |    0.688 |
+    |   2p |  4.000 |      -9.029 |    0.598 |
+    |    s |        |       3.251 |    0.688 |
+    |    p |        |      18.182 |    0.598 |
+    |    d |        |       0.000 |    0.619 |
+  
+    LCAO basis set for O:
+      Name: dzp
+      File: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw_data/setups/O.dzp.basis.gz
+      Number of radial functions: 5
+      Number of spherical harmonics: 13
+        l=0, rc=4.3438 Bohr: 2s-sz confined orbital
+        l=1, rc=5.3906 Bohr: 2p-sz confined orbital
+        l=0, rc=2.2969 Bohr: 2s-dz split-valence wave
+        l=1, rc=2.8906 Bohr: 2p-dz split-valence wave
+        l=2, rc=5.3906 Bohr: d-type Gaussian polarization
+      Number of RI-basis functions 0
+
+Reference energy: -1172352.007116  # eV
+
+eigensolver:
+  <gpaw.new.lcao.eigensolver.LCAOEigensolver object at 0x791855c3ae70>
+density mixing:
+  MSR1-Mixer
+  Pratt-step length: 0.05
+  Maximum mixing coefficient: 0.75
+  Old densities: 10
+  SVD Regularization: 0.005
+  Good broyden scale: 1.0
+  Trust region scale: 1.0
+  Backstep threshold: 4.0
+  History deletion threshold: 6.0
+  Fourier metric: weight=20.0, sigma=0.015
+  
+occupation numbers:
+  Fermi-Dirac:
+    width: 0.1000  # eV
+  
+
+FastPoissonSolver using
+    Stencil: 12*3+1=37 point O(h^6) finite-difference Laplacian
+    FFT axes: [np.int64(0), np.int64(1), np.int64(2)]
+    FST axes: []
+
+xc functional:
+  name: PBE with 2 nearest neighbor stencil
+interpolation: tri-quintic # 5. degree polynomial
+
+Initialization done in: 9.435 s
+
+convergence criteria:
+- Maximum [total energy] change in last 3 cyles: 0.0001 eV / valence electron
+- Maximum integral of absolute [dens]ity change: 0.001 electrons / valence electron
+- Maximum integral of absolute [eigenst]ate change: 4e-08 eV^2 / valence electron
+maximum number of iterations: 30
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 16:24:35 | -453.660162 |      c|       |
+
+timing:  # [seconds]
+  Total: 19.006  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Init:   9.434  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SCF:    9.489  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
