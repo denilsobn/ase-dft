@@ -3,6 +3,7 @@ import argparse
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -94,11 +95,24 @@ class Workflow:
             params = data.parameters.asdict()
             mode = params.get('mode', {})
             require(data.gpaw_version == gpaw.__version__, f'Versão GPAW diferente: {directory}.')
-            require(mode.get('name') == 'pw' and mode.get('ecut') == cutoff
-                    and params.get('xc') == {'name': 'PBE'}
-                    and params.get('occupations', {}).get('width') == 0.05
-                    and params.get('convergence') == {'energy': 1e-6, 'density': 1e-6},
-                    f'Parâmetros eletrônicos inesperados: {directory}.')
+            stored_cutoff = mode.get('ecut', math.nan)
+            # O GPAW converte o corte de eV para hartree e de volta ao gravar.
+            require(mode.get('name') == 'pw'
+                    and math.isclose(stored_cutoff, cutoff, rel_tol=0, abs_tol=1e-8),
+                    f'Corte ou modo incompatível em {directory}: '
+                    f'esperado PW a {cutoff} eV, encontrado {mode!r}.')
+            require(params.get('xc') == {'name': 'PBE'},
+                    f'Funcional incompatível em {directory}: {params.get("xc")!r}.')
+            occupations = params.get('occupations', {})
+            require(occupations.get('name') == 'fermi-dirac'
+                    and math.isclose(occupations.get('width', math.nan), 0.05,
+                                     rel_tol=0, abs_tol=1e-12),
+                    f'Ocupações incompatíveis em {directory}: {occupations!r}.')
+            convergence = params.get('convergence', {})
+            require(convergence.keys() == {'energy', 'density'}
+                    and all(math.isclose(value, 1e-6, rel_tol=0, abs_tol=1e-15)
+                            for value in convergence.values()),
+                    f'Tolerâncias SCF incompatíveis em {directory}: {convergence!r}.')
             atoms = read_atoms(data.atoms)
             if reference is not None:
                 require(same_geometry(atoms, reference), f'Geometria diferente: {directory}.')
