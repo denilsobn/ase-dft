@@ -25,16 +25,25 @@ def main():
     parser.add_argument('--relax', action='store_true')
     parser.add_argument('--fmax', type=float, default=0.01, help='Limite de força (eV/Å)')
     parser.add_argument('--steps', type=int, default=100)
+    parser.add_argument('--retomar-relaxacao', action='store_true',
+                        help='Continua do último quadro de relax.traj na mesma pasta')
+    parser.add_argument('--sem-funcoes-de-onda', action='store_true',
+                        help='Grava densidade, autovalores e forças sem os coeficientes de onda')
     args = parser.parse_args()
 
-    atoms = read(args.input)
+    trajectory = args.out / 'relax.traj'
+    if args.retomar_relaxacao and (not args.relax or not trajectory.is_file()):
+        parser.error('--retomar-relaxacao requer --relax e um relax.traj existente.')
+    atoms = read(trajectory if args.retomar_relaxacao else args.input)
+    atoms.set_constraint()
     if len(atoms) != 52 or not atoms.pbc.all():
         raise ValueError(f'Estrutura inesperada: {len(atoms)} átomos, pbc={atoms.pbc}')
 
     if world.rank == 0:
         args.out.mkdir(parents=True, exist_ok=True)
     world.barrier()
-    if any((args.out / name).exists() for name in ('scf.gpw', 'relax.traj')):
+    if ((args.out / 'scf.gpw').exists()
+            or (trajectory.exists() and not args.retomar_relaxacao)):
         raise FileExistsError(f'Escolha outra pasta de saída: {args.out}')
 
     if args.ecut is None:
@@ -52,7 +61,7 @@ def main():
 
         atoms.set_constraint(FixSymmetry(atoms, adjust_cell=False, verbose=False))
         with BFGS(atoms, logfile=args.out / 'relax.log',
-                  trajectory=args.out / 'relax.traj') as optimizer:
+                  trajectory=trajectory, append_trajectory=args.retomar_relaxacao) as optimizer:
             if not optimizer.run(fmax=args.fmax, steps=args.steps):
                 raise SystemExit('Relaxação incompleta. Confira relax.log e relax.traj.')
         atoms.set_constraint()
@@ -62,7 +71,7 @@ def main():
     force_max = np.linalg.norm(forces, axis=1).max()
     if args.relax and force_max > args.fmax:
         raise SystemExit(f'Força sem restrição acima do limite: {force_max:.6f} eV/Å.')
-    atoms.calc.write(args.out / 'scf.gpw', mode='all')
+    atoms.calc.write(args.out / 'scf.gpw', mode='' if args.sem_funcoes_de_onda else 'all')
     if args.relax:
         write(args.out / 'relaxada.traj', atoms)
     if world.rank == 0:
