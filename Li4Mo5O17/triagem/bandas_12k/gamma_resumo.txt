@@ -1,0 +1,8 @@
+Checkpoint: Li4Mo5O17/scf.gpw
+Amostragem: malha [1, 1, 1] centrada em Γ (1 pontos k)
+Elétrons de valência: 352
+Topo da banda 176 (VBM se isolante): 2.660006 eV em [0. 0. 0.]
+Fundo da banda 177 (CBM se isolante): 5.757085 eV em [0. 0. 0.]
+Separação entre as duas bordas: 3.097080 eV
+Menor separação direta: 3.097080 eV em [0. 0. 0.]
+Energias na referência interna do GPAW. Extremos limitados à amostragem acima.

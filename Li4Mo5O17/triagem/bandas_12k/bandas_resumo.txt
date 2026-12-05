@@ -1,0 +1,8 @@
+Checkpoint: Li4Mo5O17/scf.gpw
+Amostragem: XGY,LGZ,NGM,RG (12 pontos k)
+Elétrons de valência: 352
+Topo da banda 176 (VBM se isolante): 2.773796 eV em [0.5 0.5 0.5]
+Fundo da banda 177 (CBM se isolante): 5.703491 eV em [0.5 0.5 0.5]
+Separação entre as duas bordas: 2.929695 eV
+Menor separação direta: 2.929695 eV em [0.5 0.5 0.5]
+Energias na referência interna do GPAW. Extremos limitados à amostragem acima.

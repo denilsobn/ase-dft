@@ -1,0 +1,70 @@
+convergence criteria:
+- Maximum integral of absolute [eigenst]ate change: 4e-08 eV^2 / valence electron
+maximum number of iterations: 100
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 15:21:42 |             |      c|       |
+SCF steps: 1
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.7.0
+
+User:   devden@devden-Vivobook-Go-E1504FA-E1504FA
+Date:   Sat Dec  5 15:21:42 2026
+Arch:   x86_64
+Pid:    2
+CWD:    /home/devden/Documentos/facul/dft
+units:  Angstrom and eV
+cores:  1
+OpenMP: False
+
+Versions:
+  Python: 3.12.3
+  ASE:    3.29.0
+  Numpy:  2.5.3
+  Scipy:  1.18.1
+  Libxc:  5.2.3
+
+Paths:
+  gpaw:  /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/gpaw
+  _gpaw: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/
+        _gpaw.cpython-312-x86_64-linux-gnu.so
+  ase:   /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/ase
+  numpy: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/numpy
+  scipy: /home/devden/Documentos/facul/dft/.venv/lib/python3.12/site-packages/scipy
+
+Git-hashes:
+
+OMP_NUM_THREADS: 1
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    serial
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=LCAO(),
+  basis={'default': 'dzp'},
+  convergence={'bands': 184},
+  gpts=array([32, 44, 52]),
+  kpts=KPoints(kpts=array([[0.25, 0.25, 0.  ],
+         [0.  , 0.  , 0.  ]])),
+  maxiter=100,
+  nbands=200,
+  occupations=Occupations(name='fermi-dirac', width=0.05, fixmagmom=False),
+  parallel={},
+  symmetry=Symmetry(point_group=False, time_reversal=False),
+  xc=XC(name='PBE')
+
+timing:  # [seconds]
+  Total: 0.001  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Max RSS: 1404.953  # MiB

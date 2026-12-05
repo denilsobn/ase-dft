@@ -1,22 +1,78 @@
-"""SCF PBE/LCAO inicial para o Li4Mo5O17. Execute da raiz do projeto."""
+
+import argparse
 from pathlib import Path
 
-from ase.io import read
-from gpaw import FermiDirac, GPAW
+import numpy as np
+from ase.io import read, write
+from ase.optimize import BFGS
+from gpaw import FermiDirac, GPAW, PW
+from gpaw.mpi import world
+
 
 ROOT = Path(__file__).resolve().parent
-atoms = read(ROOT / 'Li4Mo5O17.cif')
-if len(atoms) != 52 or not atoms.pbc.all():
-    raise ValueError(f'Estrutura inesperada: {len(atoms)} átomos, pbc={atoms.pbc}')
 
-# Base reduzida nos átomos leves diminui o custo; é um cálculo de triagem e
-# não substitui os testes de convergência da base e da malha k.
-atoms.calc = GPAW(mode='lcao', basis='dzp', xc='PBE',
-                  kpts=(1, 1, 1), occupations=FermiDirac(0.05),
-                  convergence={'energy': 1e-4, 'density': 1e-3},
-                  maxiter=100, txt=ROOT / 'scf.txt')
-energy = atoms.get_potential_energy()
-forces = atoms.get_forces()
-print(f'E_total = {energy:.9f} eV')
-print(f'F_max = {(forces**2).sum(axis=1).max()**0.5:.6f} eV/Ang')
-atoms.calc.write(ROOT / 'scf.gpw', mode='all')
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input', type=Path, default=ROOT / 'Li4Mo5O17.cif')
+    parser.add_argument('--out', type=Path, default=ROOT)
+    parser.add_argument('--kpts', type=int, nargs=3, default=(1, 1, 1))
+    representation = parser.add_mutually_exclusive_group()
+    representation.add_argument('--h', type=float, help='Espaçamento alvo da grade LCAO (Å)')
+    representation.add_argument('--ecut', type=float, help='Corte de ondas planas (eV)')
+    parser.add_argument('--energy-tol', type=float, default=1e-4)
+    parser.add_argument('--density-tol', type=float, default=1e-3)
+    parser.add_argument('--relax', action='store_true')
+    parser.add_argument('--fmax', type=float, default=0.01, help='Limite de força (eV/Å)')
+    parser.add_argument('--steps', type=int, default=100)
+    args = parser.parse_args()
+
+    atoms = read(args.input)
+    if len(atoms) != 52 or not atoms.pbc.all():
+        raise ValueError(f'Estrutura inesperada: {len(atoms)} átomos, pbc={atoms.pbc}')
+
+    if world.rank == 0:
+        args.out.mkdir(parents=True, exist_ok=True)
+    world.barrier()
+    if any((args.out / name).exists() for name in ('scf.gpw', 'relax.traj')):
+        raise FileExistsError(f'Escolha outra pasta de saída: {args.out}')
+
+    if args.ecut is None:
+        mode = {'mode': 'lcao', 'basis': 'dzp'}
+        if args.h is not None:
+            mode['h'] = args.h
+    else:
+        mode = {'mode': PW(args.ecut)}
+    atoms.calc = GPAW(xc='PBE', kpts=tuple(args.kpts),
+                      occupations=FermiDirac(0.05), maxiter=100,
+                      convergence={'energy': args.energy_tol, 'density': args.density_tol},
+                      txt=args.out / 'scf.txt', **mode)
+    if args.relax:
+        from ase.constraints import FixSymmetry
+
+        atoms.set_constraint(FixSymmetry(atoms, adjust_cell=False, verbose=False))
+        with BFGS(atoms, logfile=args.out / 'relax.log',
+                  trajectory=args.out / 'relax.traj') as optimizer:
+            if not optimizer.run(fmax=args.fmax, steps=args.steps):
+                raise SystemExit('Relaxação incompleta. Confira relax.log e relax.traj.')
+        atoms.set_constraint()
+
+    energy = atoms.get_potential_energy()
+    forces = atoms.get_forces()
+    force_max = np.linalg.norm(forces, axis=1).max()
+    if args.relax and force_max > args.fmax:
+        raise SystemExit(f'Força sem restrição acima do limite: {force_max:.6f} eV/Å.')
+    atoms.calc.write(args.out / 'scf.gpw', mode='all')
+    if args.relax:
+        write(args.out / 'relaxada.traj', atoms)
+    if world.rank == 0:
+        summary = (f'E_total = {energy:.9f} eV por célula\n'
+                   f'E_por_formula = {energy / 2:.9f} eV\n'
+                   f'F_max = {force_max:.6f} eV/Å\n')
+        (args.out / 'scf_resumo.txt').write_text(summary, encoding='utf-8')
+        np.savetxt(args.out / 'forcas.txt', forces, header='Fx Fy Fz (eV/Å)')
+        print(summary)
+
+
+if __name__ == '__main__':
+    main()

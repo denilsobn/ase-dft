@@ -4,9 +4,18 @@
 
 O arquivo `instrucoes.txt` pede quatro propriedades: espectros Raman e infravermelho (IR) teóricos, estrutura de bandas e HOMO/LUMO. Este documento organiza o estudo, explica os dados cristalográficos e dá um roteiro reproduzível para obter as propriedades por DFT.
 
-**Estado atualizado:** GPAW 26.7.0 e ASE 3.29.0 estão instalados no ambiente virtual local `.venv`. Também estão presentes os setups PAW PBE necessários para Li, Mo e O (incluindo opções de Mo com 6 elétrons de valência e setup padrão). Assim, os cálculos podem ser conduzidos por scripts Python com GPAW. O GPAW implementa fônons periódicos e Raman de fônons em Γ; obter um estudo confiável ainda requer convergência, escolher cuidadosamente o setup de Mo, executar os cálculos e analisar os resultados. Nenhuma frequência, intensidade, banda ou gap numérico foi calculado ainda. Use `.venv/bin/python` para executar scripts deste projeto; o Python de sistema não tem GPAW instalado.
+**Estado atual — SCF de triagem concluído na geometria experimental.** O GPAW 26.7.0 convergiu em 10 iterações com PBE, base LCAO/DZP e apenas o ponto Γ. O [log da execução](scf.txt) registra o cálculo e o arquivo `scf.gpw` guarda o estado eletrônico. As etapas seguintes estão descritas em [Execução na VM](#4-protocolo-gpaw-em-python-e-execução-na-vm).
 
-O protocolo Quantum ESPRESSO descrito adiante é uma alternativa, não uma dependência obrigatória. Para seguir com Python, veja a seção “Protocolo GPAW em Python”.
+| Etapa | Evidência e estado |
+|---|---|
+| Estrutura inicial | 52 átomos, grupo espacial P -1, célula e posições do CIF |
+| SCF em Γ | Concluído com energia −368,940075 eV por célula na referência do GPAW |
+| Bordas em Γ | Banda ocupada a 2,660 eV e banda vazia a 5,757 eV na referência interna do cálculo. Separação de 3,097 eV |
+| Relaxação | Pendente. A geometria inicial teve força máxima de 1,652 eV/Å |
+| Bandas e bordas de triagem | Caminho curto de 12 pontos calculado sobre a densidade em Γ. Separação de 2,930 eV no caminho. Veja o [gráfico](triagem/bandas_12k/bandas.png) e o [resumo](triagem/bandas_12k/bandas_resumo.txt). A busca na zona de Brillouin ainda está pendente |
+| Fônons, IR e Raman | Pendentes. Os scripts estão preparados para a VM, sem uma execução completa nesta sessão |
+
+O setup PAW padrão do Mo usou 14 elétrons por átomo, o Li usou 1 e o O usou 6. A célula tem 352 elétrons de valência e 176 bandas ocupadas no cálculo sem polarização de spin. A diferença entre as duas bordas é comparável dentro do mesmo cálculo. As energias individuais têm referência interna e não estão alinhadas ao vácuo.
 
 ## 1. O que o CIF informa
 
@@ -84,32 +93,129 @@ Para Raman, a derivada do tensor dielétrico em relação aos modos pode ser cal
 
 Em seguida, classifique cada modo por simetria/inversão, associe frequências e intensidades, aplique alargamento (por exemplo Lorentziano ou Gaussiano, com largura explicitada) e gere espectros IR e Raman em eixos separados. Não compare intensidade absoluta sem descrever unidade, normalização, temperatura e configuração experimental simulada.
 
-## 4. Protocolo GPAW em Python
+## 4. Protocolo GPAW em Python e execução na VM
 
-Os scripts devem importar a estrutura com ASE e atribuir um calculador `GPAW` em modo periódico. Use o setup PBE e compare os resultados com mais de uma configuração razoável para Mo (o setup padrão e `Mo: 6` incluem diferentes números de elétrons de valência). O setup mais caro pode ser necessário para validar efeitos semicore. Cite o setup realmente usado.
+### 4.1 Transferência e preparação
 
-Sequência recomendada: (a) validar célula e coordenadas lidas do CIF; (b) relaxar posições e, se necessário, a célula com convergência testada; (c) testar malhas k e espaçamento de grade; (d) calcular bandas em caminho de alta simetria triclinicamente adequado e encontrar VBM/CBM também numa malha densa; (e) calcular fônons em Γ; (f) obter cargas efetivas e resposta dielétrica para IR; (g) calcular Raman de fônons Γ usando a implementação periódica de acoplamento elétron-fônon do GPAW; (h) gerar espectros com alargamento explicitado.
-
-O cálculo de Raman de sólidos do GPAW usa teoria de perturbação de terceira ordem e requer dados de acoplamento elétron-fônon; não é apenas uma chamada ao pós-processador de fônons. Consulte a documentação da versão instalada, pois as etapas e interfaces podem evoluir. Para um cristal de 52 átomos, os cálculos podem ser demorados e usar bastante memória. Primeiro execute um teste de convergência em uma configuração reduzida, sem confundir esse teste com resultado final.
-
-Ative o ambiente correto e confirme a versão:
+Copie a pasta `Li4Mo5O17/` inteira ou transfira `Li4Mo5O17.cif`, os scripts `01_scf.py` a `05_raman.py` e o checkpoint `scf.gpw`. Leve também `scf.txt`, `instrucoes.txt` e este guia para consultar a origem dos resultados. Crie um ambiente Python na VM. Os exemplos abaixo partem da pasta que contém os cinco scripts, o CIF e o checkpoint. Em uma VM Linux Ubuntu ou Debian com `sudo`, instale as bibliotecas do sistema se ainda estiverem ausentes.
 
 ```bash
-cd /caminho/para/dft
-.venv/bin/python -c "import gpaw, ase; print(gpaw.__version__, ase.__version__)"
+sudo apt update
+sudo apt install build-essential python3-dev python3-venv libxc-dev libopenblas-dev openmpi-bin libopenmpi-dev
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'gpaw==26.7.0' 'ase==3.29.0' 'gpaw-data==1.2.1' matplotlib spglib
+export MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+nproc
+free -h
+df -h .
+python -c 'import gpaw, ase; print(gpaw.__version__, ase.__version__, gpaw.setup_paths)'
+mpiexec -n 2 gpaw python -c 'from gpaw.mpi import world; print(world.rank, world.size)'
 ```
 
-O GPAW disponível neste ambiente é a instalação do projeto em `.venv`; usar simplesmente `python`/`gpaw` pode apontar para outro ambiente. Em particular, o comando `gpaw info` deste ambiente tentou iniciar MPI e falhou por restrição de sockets do ambiente de execução. Isso não significa que o módulo Python esteja ausente; a importação direta funciona. Para executar cálculos paralelos no computador local, use o ambiente MPI configurado para essa instalação.
+O último comando deve mostrar dois ranks com `size=2`. Se a VM já oferece GPAW com MPI, use esse ambiente e confira a versão e o número de ranks. Os exemplos usam quatro ranks como ponto de partida. O comando `python script.py` usa um processo no GPAW 26.7.0. [Instalação](https://gpaw.readthedocs.io/install.html) · [Execução paralela](https://gpaw.readthedocs.io/documentation/parallel_runs/parallel_runs.html)
+
+### 4.2 Retome as bandas da triagem
+
+O primeiro comando detalha o [caminho curto que já foi calculado](triagem/bandas_12k/bandas_resumo.txt). Reutiliza o estado em Γ de `scf.gpw` e calcula autovalores com densidade fixa em um caminho triclínico do ASE. Os pontos são divididos em lotes para controlar o uso de RAM. Reduza `--batch` se a memória subir demais. O gráfico sai em `triagem/bandas/bandas.png`, acompanhado da tabela de autovalores em `.npz` e do resumo. O resultado ainda depende da densidade eletrônica calculada só em Γ e da geometria inicial. Se quiser começar diretamente os cálculos de produção, vá à seção 4.3. [Método de bandas do GPAW](https://gpaw.readthedocs.io/tutorialsexercises/electronic/bandstructures/bandstructures.html)
+
+```bash
+mpiexec -n 4 gpaw python -- 02_bandas.py --scf scf.gpw \
+  --npoints 48 --batch 4 --out triagem/bandas
+```
+
+### 4.3 Converja os parâmetros e relaxe a estrutura
+
+Os comandos a seguir são pontos de partida em ondas planas PBE/PAW, mantendo o setup padrão do Mo. Primeiro compare cortes a malha fixa, depois malhas a corte fixo. Compare energia por unidade de fórmula (divida a energia da célula por 2), forças e bordas amostradas de cada rodada. Se necessário, aumente o corte ou a malha. Use a geometria experimental como entrada de todos os testes e documente a tolerância, por exemplo 1 meV/fórmula para diferenças de energia e 0,01 eV/Å para diferenças de força. Confira também a mudança nas bordas com o refinamento. Os números são alvos de triagem e podem ser apertados para os espectros.
+
+```bash
+for ecut in 400 500 600; do
+  mpiexec -n 4 gpaw python -- 01_scf.py --ecut "$ecut" --kpts 2 2 2 \
+    --energy-tol 1e-6 --density-tol 1e-6 --out "convergencia/pw_$ecut" || break
+done
+mpiexec -n 4 gpaw python -- 01_scf.py --ecut 600 --kpts 3 3 3 \
+  --energy-tol 1e-6 --density-tol 1e-6 --out convergencia/pw_600_k333
+cat convergencia/pw_*/scf_resumo.txt
+```
+
+Em `forcas.txt`, cada linha contém as três componentes da força de um átomo. Para comparar duas rodadas, calcule a norma da diferença por átomo e tome o maior valor. O exemplo abaixo compara 500 e 600 eV. Faça a mesma comparação entre as malhas 2×2×2 e 3×3×3 mantendo o corte escolhido.
+
+```bash
+python - <<'PY'
+import numpy as np
+f500 = np.loadtxt('convergencia/pw_500/forcas.txt')
+f600 = np.loadtxt('convergencia/pw_600/forcas.txt')
+print('Maior mudança de força (eV/Å):', np.linalg.norm(f600 - f500, axis=1).max())
+PY
+```
+
+Se 600 eV e 3×3×3 forem adequados, use o comando abaixo. Ajuste os valores a partir da comparação. A primeira relaxação mantém os vetores experimentais e a simetria P -1 e move as posições com BFGS. O arquivo `relaxada.traj` é gravado ao atingir o limiar de força. Se o otimizador esgotar as iterações, leia `relax.log` e use o último quadro com `--input relax/relax.traj --out relax_continuacao` e os mesmos parâmetros. Repita a checagem de convergência na geometria relaxada.
+
+```bash
+mpiexec -n 4 gpaw python -- 01_scf.py --ecut 600 --kpts 3 3 3 \
+  --energy-tol 1e-6 --density-tol 1e-6 --relax --fmax 0.01 --out relax
+mpiexec -n 4 gpaw python -- 02_bandas.py --scf relax/scf.gpw \
+  --npoints 120 --batch 4 --out eletronica/caminho
+mpiexec -n 4 gpaw python -- 02_bandas.py --scf relax/scf.gpw \
+  --mesh 4 4 4 --batch 4 --out eletronica/malha_444
+mpiexec -n 4 gpaw python -- 02_bandas.py --scf relax/scf.gpw \
+  --mesh 6 6 6 --batch 4 --out eletronica/malha_666
+```
+
+O caminho gera o gráfico E(k). A malha tridimensional procura o máximo da valência e o mínimo da condução, que podem estar fora do caminho. Compare os extremos e os gaps entre malhas antes de concluir se o gap é direto ou indireto. O arquivo `malha_resumo.txt` registra os pontos encontrados e o menor gap direto amostrado. Se houver sobreposição das bandas, confira ocupações e convergência antes de interpretar as bordas.
+
+### 4.4 Fônons em Γ
+
+O piloto executa o equilíbrio e seis deslocamentos e permite medir tempo, RAM e espaço em disco. A execução completa reaproveita o cache e chega a 312 deslocamentos mais o equilíbrio. Com supercélula 1×1×1, o deslocamento representa um padrão repetido em fase e entrega uma primeira matriz dinâmica em Γ. Confira os três modos acústicos próximos de zero e investigue modos ópticos imaginários antes de calcular espectros. Para testar a derivada numérica, repita por exemplo com `--delta 0.005` em outra pasta. Para o acoplamento Raman, também é preciso comparar a interação com imagens periódicas em supercélulas maiores. Uma supercélula 2×2×2 teria 416 átomos em cada cálculo. [Fônons no ASE](https://docs.ase-lib.org/examples_generated/03-tutorials/phonons.html) · [Deslocamentos para Raman no GPAW](https://gpaw.readthedocs.io/tutorialsexercises/vibrational/elphraman/elphraman.html)
+
+```bash
+mpiexec -n 4 gpaw python -- 03_fonons.py relax/relaxada.traj --out fonons/celula \
+  --ecut 600 --kpts 3 3 3 --potenciais --piloto
+mpiexec -n 4 gpaw python -- 03_fonons.py relax/relaxada.traj --out fonons/celula \
+  --ecut 600 --kpts 3 3 3 --potenciais
+```
+
+`--potenciais` grava as forças e os potenciais que alimentam o Raman. Se rodar apenas fônons/IR, retire essa opção dos dois comandos e use uma pasta diferente. Para ampliar a supercélula, use `--supercell`, ajuste a malha para a nova célula e use uma pasta nova. Se interromper o ASE no meio de um deslocamento, confira se o último arquivo de cache tem zero bytes antes de retomar. Mova somente o arquivo vazio, com o processo parado. O script gera `frequencias_gamma.txt` e `fonons_gamma.npz`.
+
+### 4.5 IR teórico
+
+Na geometria relaxada e isolante, a fase de Berry calcula como cada deslocamento altera a polarização e produz o tensor de cargas de Born por átomo. A projeção desses tensores nos autovetores dos fônons dá a força de cada linha. A saída é um espectro transversal em Γ com média nas três direções cartesianas. Para incluir a separação longitudinal LO–TO, calcule também o tensor dielétrico eletrônico e defina a direção de propagação. A rotina de Born usa novamente 312 geometrias. Guarda as fases calculadas para permitir retomada e mantém um arquivo temporário de funções de onda por vez. Use uma pasta nova ao alterar malha, corte ou geometria. [Cargas efetivas de Born no GPAW](https://gpaw.readthedocs.io/tutorialsexercises/electronic/berry/berry_tutorial.html)
+
+```bash
+mkdir -p ir
+(cd ir && mpiexec -n 4 gpaw python -- ../04_ir.py ../relax/relaxada.traj \
+  ../fonons/celula/fonons_gamma.npz --ecut 600 --kpts 3 3 3)
+```
+
+Resultados esperados: `born_charges.json`, `ir_modos.txt`, `ir_espectro.txt` e `ir.png`. A malha também deve ser convergida para as cargas efetivas.
+
+### 4.6 Raman teórico
+
+Use os deslocamentos com potenciais da seção 4.4. A etapa `matriz` projeta as variações do potencial nos orbitais locais. A etapa `bloch` calcula os estados eletrônicos LCAO em toda a zona de Brillouin, os elementos de momento e o acoplamento por fônon. A etapa `espectro` calcula o tensor Raman por polarização e aplica largura gaussiana de 5 cm⁻¹ e fatores de Stokes a 300 K. O laser de 532 nm é um exemplo e deve ser trocado pela condição do experimento se houver uma. Para comparar intensidades, refine a malha, a quantidade de bandas vazias e a supercélula. A base DZP delimita a expansão eletrônica usada no Raman. [Raman periódico no GPAW](https://gpaw.readthedocs.io/tutorialsexercises/vibrational/elphraman/elphraman.html)
+
+```bash
+mkdir -p raman
+cd raman
+mpiexec -n 4 gpaw python -- ../05_raman.py matriz ../relax/relaxada.traj \
+  ../fonons/celula/deslocamentos --kpts 2 2 2 --super-kpts 3 3 3 --nbands 200
+python ../05_raman.py bloch ../relax/relaxada.traj \
+  ../fonons/celula/deslocamentos --kpts 2 2 2 --super-kpts 3 3 3 --nbands 200
+mpiexec -n 4 gpaw python -- ../05_raman.py espectro ../relax/relaxada.traj \
+  ../fonons/celula/deslocamentos --kpts 2 2 2 --super-kpts 3 3 3 --nbands 200 --laser-nm 532
+cd ..
+```
+
+A malha `--super-kpts` deve corresponder à dos deslocamentos. `--kpts` vale para a célula primitiva na etapa eletrônica do Raman. A matriz `gsqklnn.npy` ocupa cerca de 0,8 GB para 200 bandas, 8 pontos k e 156 modos. A projeção também grava 156 matrizes na base DZP de 772 funções por célula. Em uma supercélula 2×2×2, essas matrizes correspondem a cerca de 48 GB em representação binária real e o cache JSON pode ocupar bem mais. Mantenha `bloch` em um processo, conforme o tutorial. Refaça em uma pasta própria ao alterar a configuração. Os resultados finais incluem o tensor do termo ressonante avaliado pelo GPAW no cache `Raman_532.0nm` e as curvas em `.txt` e `.png`.
 
 ## 5. Resultados que já podem ser afirmados
 
 - A célula cristalográfica informada é triclínica, P -1, com 52 átomos e 2 unidades de fórmula.
 - A composição e os estados formais citados no CIF são eletricamente neutros.
 - A simetria centrosimétrica sugere exclusão mútua entre atividade IR e Raman para modos Γ ideais.
-- Há 153 modos ópticos em Γ antes de considerar degenerescências e modos silenciosos.
+- Em Γ, cada um dos 26 pares relacionados por inversão contribui com 3 modos pares e 3 ímpares. No total são 78 A_g permitidos por Raman e 78 A_u, dos quais 3 são translações acústicas e 75 são permitidos por IR. A contagem pressupõe que a estrutura mantenha P -1 e não prevê frequências ou intensidades.
 - O CIF sozinho não determina frequências, intensidades ópticas, bandas ou gap.
 
-**Ainda não são resultados:** tabelas de frequências DFT, espectros calculados, diagrama E(k), gap numérico, VBM/CBM ou orbitais de fronteira. Para preencher essas seções é necessário executar o protocolo com um motor DFT e os pseudopotenciais escolhidos.
+O SCF forneceu a separação de 3,097 eV em Γ na estrutura inicial. No caminho curto de 12 pontos, as bordas amostradas ocorreram em k = (0,5; 0,5; 0,5), em coordenadas da célula recíproca. A diferença cai para 2,930 eV, o que mostra a influência da amostragem. Faltam refinar as bandas, localizar as bordas na zona de Brillouin e calcular as frequências e intensidades ópticas. Os parâmetros das sequências para a VM são pontos de partida. A relaxação, os fônons e os espectros ainda não foram executados de ponta a ponta.
 
 ## 6. Modelo de tabela para completar após os cálculos
 
@@ -130,4 +236,4 @@ O GPAW disponível neste ambiente é a instalação do projeto em `.venv`; usar 
 - Estrutura de partida: CIF `Li4Mo5O17.cif`, código ICSD 85439. O CIF cita M. Wiesmann, H. Weitzel, I. Svoboda e H. Fuess, *The crystal structure of lithiumpentamolybdate Li₄Mo₅O₁₇*, Zeitschrift für Kristallographie **212** (1997), 795–800.
 - Dados estruturais são experimentais e vêm do CIF; quaisquer resultados DFT futuros devem ser identificados separadamente como calculados.
 - Registrar a versão do Quantum ESPRESSO e dos pseudopotenciais usados no relatório final. A escolha do conjunto de pseudopotenciais altera custo e resultados e deve ser citada a partir da página do fornecedor.
-- GPAW: documentação de [Raman em sistemas estendidos](https://gpaw.readthedocs.io/documentation/elph/raman.html), [setups PAW](https://gpaw.readthedocs.io/setups/setups.html) e [fônons](https://gpaw.readthedocs.io/documentation/phonons/phonons.html). A compatibilidade e a sintaxe devem ser conferidas na versão instalada (26.7.0).
+- GPAW: documentação de [Raman em sistemas estendidos](https://gpaw.readthedocs.io/documentation/elph/raman.html), [setups PAW](https://gpaw.readthedocs.io/setups/setups.html) e [fônons no ASE](https://docs.ase-lib.org/examples_generated/03-tutorials/phonons.html). A compatibilidade e a sintaxe devem ser conferidas na versão instalada (26.7.0).
